@@ -1533,6 +1533,42 @@ html,body{margin:0;padding:0}
 .stk-ev span{min-width:62px;color:var(--fog);font-weight:700;font-variant-numeric:tabular-nums}.stk-ev span.soon{color:var(--gold2)}
 @media(max-width:860px){.crm-wrap,.stk-wrap{grid-template-columns:1fr}.crm-wrap{padding:22px}.app-sync{margin-left:0;width:100%;order:5}}
 #modal{z-index:1200}
+
+/* ══ v28: FLOATING VIDEO SPOTLIGHT ══ */
+.vs{position:fixed;right:18px;bottom:18px;z-index:900;font-family:var(--fb)}
+.vs[hidden]{display:none}
+.vs-card{width:340px;border-radius:18px;padding:1.5px;background:linear-gradient(135deg,#f0c977,#d4a853 35%,#60a5fa 70%,#c084fc);background-size:200% 200%;animation:vsGlow 6s ease infinite,vsIn .5s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);transition:width .3s}
+.vs.big .vs-card{width:min(640px,calc(100vw - 36px))}
+.vs-card>*{background:#0b1120}
+.vs-head{display:flex;align-items:center;gap:8px;padding:9px 8px 8px 12px;border-radius:16px 16px 0 0}
+.vs-live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.1em;color:#1a1204;background:var(--gold2);border-radius:20px;padding:3px 8px}
+.vs-live i{width:6px;height:6px;border-radius:50%;background:#e11d48;animation:vsPulse 1.4s infinite}
+.vs-title{flex:1;font-size:13.5px;font-weight:800;color:var(--snow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-ic{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rim2);border-radius:8px;background:rgba(255,255,255,.04);color:var(--mist);cursor:pointer}
+.vs-ic:hover{color:var(--gold2);border-color:var(--gold)}
+.vs-frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.vs-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vs-poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000}
+.vs-poster img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s,transform .4s}
+.vs-poster:hover img{opacity:1;transform:scale(1.03)}
+.vs-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a1204;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 0 8px rgba(240,201,119,.22),0 8px 24px rgba(0,0,0,.5);animation:vsRing 2.2s infinite}
+.vs-poster:hover .vs-play{transform:scale(1.08)}
+.vs-len{position:absolute;left:10px;bottom:9px;font-size:11px;font-weight:800;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:3px 7px}
+.vs-foot{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;border-radius:0 0 16px 16px}
+.vs-foot p{flex:1;margin:0;font-size:12.5px;line-height:1.45;color:var(--mist)}
+.vs-foot a{flex:none;font-size:12px;font-weight:800;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.vs-foot a:hover{text-decoration:underline}
+.vs-pill{display:none;align-items:center;gap:9px;border:1px solid rgba(240,201,119,.55);border-radius:40px;padding:7px 14px 7px 7px;background:#0b1120;color:var(--snow);font-family:var(--fb);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:vsIn .35s ease}
+.vs-pill:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.vs-pill-play{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a1204;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.vs-dot{width:7px;height:7px;border-radius:50%;background:#e11d48;animation:vsPulse 1.4s infinite}
+.vs.min .vs-card{display:none}.vs.min .vs-pill{display:inline-flex}
+@keyframes vsGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes vsIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes vsPulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes vsRing{0%,100%{box-shadow:0 0 0 6px rgba(240,201,119,.25),0 8px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 13px rgba(240,201,119,.06),0 8px 24px rgba(0,0,0,.5)}}
+@media(max-width:600px){.vs{right:12px;bottom:12px;left:12px;display:flex;justify-content:flex-end}.vs-card{width:100%}.vs.big .vs-card{width:100%}#vs-big{display:none}}
+@media(prefers-reduced-motion:reduce){.vs-card,.vs-play,.vs-live i,.vs-dot{animation:none}}
 </style>
 </head>
 <body>
@@ -1740,7 +1776,7 @@ html,body{margin:0;padding:0}
 
   <h3 class="biz-h3">Best AI for each business job</h3>
   <div class="bt-grid" id="bt-grid"></div>
-  <p class="biz-note">AILoom picks, based on each model's published strengths and launch notes as of Dec 1, 2026. Prices are list prices per user per month billed yearly, before tax; check each provider before you buy.</p>
+  <p class="biz-note">AILoom picks, based on each model's published strengths and launch notes as of Dec 17, 2026. Prices are list prices per user per month billed yearly, before tax; check each provider before you buy.</p>
   <div class="biz-ask"><div><b>Need a tool for your business that isn't here?</b><span>Describe the problem and we'll build it as a free app.</span></div><button class="bh-cta gold" onclick="openAppRequest()">Request a free app</button></div>
 </section>
 
@@ -1848,7 +1884,7 @@ html,body{margin:0;padding:0}
     <div class="pg-panel active" id="pg-cost">
       <div class="pg-head">
         <div><div class="pg-title">AI API Cost Calculator</div><div class="pg-desc">How much would your app or workflow cost per month on each model?</div></div>
-        <div class="pg-note">List prices per 1M tokens · updated Dec 1, 2026</div>
+        <div class="pg-note">List prices per 1M tokens · updated Dec 17, 2026</div>
       </div>
       <div class="pg-grid2">
         <div>
@@ -2129,6 +2165,33 @@ html,body{margin:0;padding:0}
   <button onclick="nmGo(()=>openSubmit())">Submit a tool</button>
   <button onclick="nmGo(()=>openFeedback())">Send feedback</button>
   <button onclick="nmGo(()=>openSupport())">Support AILoom ❤</button>
+</div>
+
+<!-- ══ v28: FLOATING VIDEO SPOTLIGHT ══ -->
+<div class="vs" id="vs" hidden>
+  <div class="vs-card">
+    <div class="vs-head">
+      <span class="vs-live"><i></i>NEW</span>
+      <span class="vs-title" id="vs-title"></span>
+      <button class="vs-ic" id="vs-big" onclick="vsBig()" aria-label="Make bigger" data-trk="Video: bigger" title="Bigger"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 1.5h4v4M5.5 12.5h-4v-4M12.5 1.5 8 6M1.5 12.5 6 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button class="vs-ic" onclick="vsMin(true)" aria-label="Minimize" data-trk="Video: minimize" title="Minimize"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="vs-frame" id="vs-frame">
+      <button class="vs-poster" id="vs-poster" onclick="vsPlay()" data-trk="Video: play">
+        <img id="vs-img" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <span class="vs-play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 4.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="vs-len" id="vs-org"></span>
+      </button>
+    </div>
+    <div class="vs-foot">
+      <p id="vs-blurb"></p>
+      <a id="vs-link" target="_blank" rel="noopener" data-trk="Video: read more">Read on OpenAI →</a>
+    </div>
+  </div>
+  <button class="vs-pill" onclick="vsMin(false)" data-trk="Video: open" aria-label="Open video">
+    <span class="vs-pill-play"><svg width="12" height="12" viewBox="0 0 22 22"><path d="M7 4.5v13l11-6.5z" fill="currentColor"/></svg></span>
+    <span class="vs-pill-t" id="vs-pill-t"></span><span class="vs-dot"></span>
+  </button>
 </div>
 
 <!-- ══ PROFILE POPUP ══ -->
@@ -2446,11 +2509,11 @@ const RANKS=[
   {min:1200,title:'AILoom Legend',     color:'#d4a853',gems:8},
 ];
 const BOW_INSIGHTS={
-  gpt:  {tag:'GPT-6.2 — new',desc:'GPT-6.2 Astra & Sol launched Nov 17 and now power the Chat tab for paid plans',bestFor:'Agentic work · Voice · Research',nextUpdate:'GPT-5.6 Sol retires Dec 23'},
-  claude:{tag:'Claude Fable 5.2',desc:'Fastest, cheapest Fable yet — and Anthropic went public on Nov 19',bestFor:'Coding · Knowledge work · Long docs',nextUpdate:'Updated Nov 9'},
-  gemini:{tag:'Gemini 4 Neon — new',desc:'Fast frontier model for agents, #2 on the Vals Index (Nov 18)',bestFor:'Multimodal · Agents · Google apps',nextUpdate:'Gemini 4 family rolling out'},
-  grok: {tag:'Grok 4.8 soon',desc:'2.5T-parameter Grok 4.8 is soft-launching to Grok Bot users',bestFor:'Real-time X · Coding · Value',nextUpdate:'Grok 4.8 general release soon'},
-  meta: {tag:'Muse upgrades',desc:'Smarter memory, real-time voice and the light Muse Ember model',bestFor:'WhatsApp · Reach · Free access',nextUpdate:'More Muse rollouts coming'},
+  gpt:  {tag:'GPT-6.3 Astra — new',desc:'New flagship (Dec 11) with 3x usage on paid plans, plus Skydive Mac control (Dec 14)',bestFor:'Agentic work · Voice · Research',nextUpdate:'GPT-5.6 Sol retires Dec 23'},
+  claude:{tag:'Claude Duet — new',desc:'Duet is out of preview for Pro, Max, Ultra & Team; Fable 5.2 still leads on hard work',bestFor:'Coding · Knowledge work · Long docs',nextUpdate:'Updated Dec 10'},
+  gemini:{tag:'Gemini agent — new',desc:'Free personal agent (Dec 14) and a business agent with team "minis" (Dec 9)',bestFor:'Multimodal · Agents · Google apps',nextUpdate:'Wider country rollout coming'},
+  grok: {tag:'Grok 4.8 delayed',desc:'Grok 4.8 is still in limited testing — Grok 4.7 is the newest public model',bestFor:'Real-time X · Coding · Value',nextUpdate:'Grok 4.8 launch date unknown'},
+  meta: {tag:'Muse Ember 1.1',desc:'Smaller model got smarter on Dec 8 at about half the cost per task',bestFor:'WhatsApp · Reach · Low cost',nextUpdate:'More Muse rollouts coming'},
 };
 
 
@@ -2545,38 +2608,38 @@ const M={
   gpt:{id:'gpt',logoKey:'gpt',name:'ChatGPT',nameZh:'ChatGPT',maker:'OpenAI',ac:'#34d399',url:'https://chatgpt.com',
     reachVal:'1.2B',reachUnit:'weekly users',
     skills:[{label:'Agentic tasks',v:97},{label:'Coding',v:96},{label:'Research',v:95},{label:'Voice chat',v:97}],
-    funFacts:['GPT-6.2 Astra & Sol launched Nov 17 — Astra now 20% cheaper','GPT-6.2 now answers in the Chat tab for paid plans','ChatGPT reaches ~1.2 billion people every week','New Pro 500 plan: $500/month, highest usage'],
-    updates:[{d:'Nov 30',t:'GPT-6 models show protein-design abilities'},{d:'Nov 23',t:'GPT-6.2 rolls out to the Chat tab (paid plans)',tag:'model'},{d:'Nov 17',t:'GPT-6.2 Astra & Sol — Astra now $8/$40',tag:'model'},{d:'Dec 23',t:'GPT-5.6 Sol leaves ChatGPT',tag:'soon'}],
-    stats:[{l:'Weekly users',v:'1.2B'},{l:'Paying',v:'50M+'},{l:'Flagship',v:'GPT-6.2'},{l:'Free?',v:'Yes'}],
-    tier1Price:'Free',tier1Label:'Free',tier2Price:'$20',tier2Label:'Plus',tier2Highlight:'Most popular',tier3Price:'$200',tier3Label:'Pro',
+    funFacts:['GPT-6.3 Astra (Dec 11) — 3x more usage on Plus, Pro & Business','Skydive (Dec 14) lets ChatGPT drive your Mac by voice','Astra can now work on one request for up to 24 hours','ChatGPT reaches ~1.2 billion people every week'],
+    updates:[{d:'Dec 14',t:'Skydive — real-time Mac control in ChatGPT',tag:'model'},{d:'Dec 11',t:'GPT-6.3 Astra — 3x usage, audio & video input',tag:'model'},{d:'Nov 23',t:'GPT-6.2 rolls out to the Chat tab (paid plans)'},{d:'Dec 23',t:'GPT-5.6 Sol leaves ChatGPT',tag:'soon'}],
+    stats:[{l:'Weekly users',v:'1.2B'},{l:'Paying',v:'50M+'},{l:'Flagship',v:'GPT-6.3'},{l:'Free?',v:'Yes'}],
+    tier1Price:'Free',tier1Label:'Free',tier2Price:'$20',tier2Label:'Plus',tier2Highlight:'Most popular',tier3Price:'$100+',tier3Label:'Pro',
     patch:{date:'GPT-5.6 Sol retires',days:'Dec 23'},
-    tips:[{l:'Best at',t:'Agentic work, voice, research, everyday chat'},{l:'Hidden gem',t:'ChatGPT Work runs whole workflows and scheduled tasks'},{l:'Not great at',t:'Confusing model names — Astra > Sol > Luna'},{l:'Pro tip',t:'Free & Go get GPT-6 Luna; Plus and up get GPT-6.2 Sol'}]
+    tips:[{l:'Best at',t:'Agentic work, voice, research, everyday chat'},{l:'Hidden gem',t:'Skydive clicks and types in your Mac apps for you (Pro & Business Premium)'},{l:'Not great at',t:'Confusing model names — Astra > Sol > Luna'},{l:'Pro tip',t:'GPT-6.3 Astra is not on Free or Go — Plus ($20) is the cheapest way in'}]
   },
   claude:{id:'claude',logoKey:'claude',name:'Claude',nameZh:'Claude',maker:'Anthropic',ac:'#fbbf24',url:'https://claude.ai',
     reachVal:'ANT',reachUnit:'now on Nasdaq',
     skills:[{label:'Agentic coding',v:99},{label:'Knowledge work',v:98},{label:'Long docs',v:98},{label:'Reasoning',v:97}],
-    funFacts:['Anthropic went public Nov 19 — the biggest IPO on record','Claude Fable 5.2 (Nov 9) is up to 30% faster than 5.1','New Claude Meetings, Sheets & Whiteboards tools','Opus 5.5 matches Fable 5.1 on most work'],
-    updates:[{d:'Nov 19',t:'Anthropic IPO — trading on Nasdaq as ANT',tag:'model'},{d:'Nov',t:'Claude Meetings, Sheets & Whiteboards launch'},{d:'Nov 9',t:'Claude Fable 5.2 — faster, cheaper flagship',tag:'model'},{d:'Sep 22',t:'Claude Opus 5.5 — $4/$20, 1M context'}],
+    funFacts:['Claude Duet left research preview Dec 10 — no waitlist, no extra charge','Anthropic went public Nov 19 — the biggest IPO on record','Claude Fable 5.2 (Nov 9) is up to 30% faster than 5.1','Opus 5.5 matches Fable 5.1 on most work'],
+    updates:[{d:'Dec 14',t:'Claude reseller program starts in Japan & Korea'},{d:'Dec 10',t:'Claude Duet out of preview for Pro, Max, Ultra & Team',tag:'model'},{d:'Dec 9',t:'Async tools for the API & Managed Agents'},{d:'Nov 19',t:'Anthropic IPO — trading on Nasdaq as ANT'}],
     stats:[{l:'Flagship',v:'Fable 5.2'},{l:'Context',v:'1M tokens'},{l:'Best at',v:'Coding'},{l:'Free?',v:'Yes'}],
     tier1Price:'Free',tier1Label:'Free',tier2Price:'$20',tier2Label:'Pro',tier2Highlight:'Best for devs',tier3Price:'$100',tier3Label:'Max',
-    patch:{date:'Fable 5.2',days:'Nov 9'},
+    patch:{date:'Claude Duet',days:'Dec 10'},
     tips:[{l:'Best at',t:'Agentic coding, long documents, careful reasoning'},{l:'Hidden gem',t:'Opus 5.5 gives near-Fable results at half the price'},{l:'Not great at',t:'Image and video generation'},{l:'Pro tip',t:'Start on Opus 5.5; move to Fable 5.2 for the hardest jobs'}]
   },
   gemini:{id:'gemini',logoKey:'gemini',name:'Gemini',nameZh:'Gemini',maker:'Google',ac:'#60a5fa',url:'https://gemini.google.com',
     reachVal:'750M+',reachUnit:'monthly users',
     skills:[{label:'Multimodal',v:99},{label:'Google Workspace',v:99},{label:'Video generation',v:97},{label:'Cost efficiency',v:96}],
-    funFacts:['Gemini 4 family: Argon, Carbon, Neon and Hydrogen','Gemini 4 Neon (Nov 18) ranks #2 on the Vals Index','Neon can direct parallel Hydrogen sub-agents','Argon has a 1M-token output limit'],
-    updates:[{d:'Nov 18',t:'Gemini 4 Neon — fast frontier model for agents',tag:'model'},{d:'Nov 12',t:'Gemini 4 Hydrogen — fast, free API tier',tag:'model'},{d:'Nov 10',t:'Gemini 4 Carbon rolls out to the public'},{d:'Sep 30',t:'Gemini 4 Argon for trusted cyber defenders'}],
+    funFacts:['New Gemini agent (Dec 14) books appointments and makes calls for you — free','Gemini agent for business works with Microsoft 365, Salesforce & Slack','Gemini 4 Neon ranks #2 on the Vals Index','Gemini 4 family: Argon, Carbon, Neon and Hydrogen'],
+    updates:[{d:'Dec 14',t:'Gemini agent for personal use + Gemini 4 Live',tag:'model'},{d:'Dec 9',t:'Gemini agent for business, with team "minis"',tag:'model'},{d:'Nov 30',t:'Gemini 4 Carbon API moves to $4/$20'},{d:'Nov 18',t:'Gemini 4 Neon — fast frontier model for agents'}],
     stats:[{l:'Monthly users',v:'750M+'},{l:'Flagship',v:'Gemini 4'},{l:'Best at',v:'Multimodal'},{l:'Free?',v:'Yes'}],
     tier1Price:'Free',tier1Label:'Free',tier2Price:'$20',tier2Label:'AI Pro',tier2Highlight:'Best for Google',tier3Price:'$250',tier3Label:'AI Ultra',
-    patch:{date:'Gemini 4 Neon',days:'Nov 18'},
-    tips:[{l:'Best at',t:'Images, video, Google apps, huge documents'},{l:'Hidden gem',t:'Gemini 4 Hydrogen is fast and on the free API tier'},{l:'Not great at',t:'Carbon in the app needs AI Ultra for now'},{l:'Pro tip',t:'Use Neon as the planner and Hydrogen for cheap sub-tasks'}]
+    patch:{date:'Gemini agent',days:'Dec 14'},
+    tips:[{l:'Best at',t:'Images, video, Google apps, huge documents'},{l:'Hidden gem',t:'The new Gemini agent is free in the US, Canada, Australia & Korea'},{l:'Not great at',t:'Carbon in the app needs AI Ultra for now'},{l:'Pro tip',t:'Use Neon as the planner and Hydrogen for cheap sub-tasks'}]
   },
   grok:{id:'grok',logoKey:'grok',name:'Grok',nameZh:'Grok',maker:'xAI',ac:'#c084fc',url:'https://grok.com',
     reachVal:'SuperGrok',reachUnit:'subscribers',
     skills:[{label:'Real-time info',v:98},{label:'Speed',v:95},{label:'Coding',v:92},{label:'Value',v:96}],
-    funFacts:['Grok 4.8 (2.5T parameters) is soft-launching to Grok Bot users','Grok 4.7 has a 500K-token context','Cheapest frontier API: $2 in / $6 out per 1M tokens','Grok turned 3 years old in November'],
-    updates:[{d:'Nov 18',t:'Grok 4.8 soft rollout to some Grok Bot users',tag:'soon'},{d:'Oct 14',t:'Grok Voice 3.0 voice model'},{d:'Oct',t:'X Subscription bundles Grok, Grok Bot & X Premium'},{d:'Sep 21',t:'Grok 4.7 — 2.1T parameters, 500K context',tag:'model'}],
+    funFacts:['Grok 4.8 (2.5T parameters) still in limited testing — no public release yet','Grok 4.7 has a 500K-token context','Cheapest frontier API: $2 in / $6 out per 1M tokens','Grok turned 3 years old in November'],
+    updates:[{d:'Dec 14',t:'Grok 4.8 still not on the API — Grok 4.7 is newest',tag:'soon'},{d:'Nov 18',t:'Grok 4.8 soft rollout to some Grok Bot users'},{d:'Oct 14',t:'Grok Voice 3.0 voice model'},{d:'Oct',t:'X Subscription bundles Grok, Grok Bot & X Premium'}],
     stats:[{l:'Context',v:'500K'},{l:'Best at',v:'Real-time'},{l:'Price',v:'Cheapest'},{l:'Free?',v:'Limited'}],
     tier1Price:'$8',tier1Label:'X Premium',tier2Price:'$30',tier2Label:'SuperGrok',tier2Highlight:'Best value AI',tier3Price:'$300',tier3Label:'Heavy',
     patch:{date:'Grok 4.8 GA',days:'Coming soon'},
@@ -2585,11 +2648,11 @@ const M={
   meta:{id:'meta',logoKey:'meta',name:'Meta AI',nameZh:'Meta AI',maker:'Meta',ac:'#2d8cf0',url:'https://meta.ai',
     reachVal:'1B+',reachUnit:'monthly users',
     skills:[{label:'Accessibility',v:99},{label:'WhatsApp chat',v:98},{label:'Agents',v:92},{label:'Memory',v:93}],
-    funFacts:['Wonder-trained models are 2.4x less likely to forget key info','Muse now talks in real time with expressive avatars','Muse Ember (Nov 9) — smallest, cheapest Muse model','Meta AI runs in WhatsApp, Instagram, Facebook & glasses'],
-    updates:[{d:'Nov 9',t:'Muse Ember — light model with 1M context',tag:'model'},{d:'Nov 6',t:'Wonder-trained models for Muse & Meta AI'},{d:'Nov 5',t:'Real-time voice & avatars in the Muse app'},{d:'Oct 12',t:'Muse Wonder — Meta\'s first frontier model',tag:'model'}],
+    funFacts:['Muse Ember 1.1 (Dec 8) does tasks for about half the cost','Ember 1.1 API: $0.07 in / $0.35 out per 1M tokens','Wonder-trained models are 2.4x less likely to forget key info','Meta AI runs in WhatsApp, Instagram, Facebook & glasses'],
+    updates:[{d:'Dec 8',t:'Muse Ember 1.1 — smarter, ~half the cost per task',tag:'model'},{d:'Nov 9',t:'Muse Ember — light model with 1M context'},{d:'Nov 6',t:'Wonder-trained models for Muse & Meta AI'},{d:'Nov 5',t:'Real-time voice & avatars in the Muse app'}],
     stats:[{l:'Monthly users',v:'1B+'},{l:'Flagship',v:'Muse Wonder'},{l:'Best at',v:'Reach'},{l:'Free?',v:'Yes'}],
     tier1Price:'Free',tier1Label:'Meta AI',tier2Price:'$50',tier2Label:'Muse Code',tier2Highlight:'Gets Wonder Full',tier3Price:'$200',tier3Label:'Max usage',
-    patch:{date:'Muse app rollout',days:'Coming'},
+    patch:{date:'Muse Ember 1.1',days:'Dec 8'},
     tips:[{l:'Best at',t:'Free AI inside the apps you already use'},{l:'Hidden gem',t:'Muse Ember beats Haiku 5.5 & GPT-6 Luna on value'},{l:'Not great at',t:'Wonder Full is only in Muse Code, no API'},{l:'Pro tip',t:'Muse Wonder API costs $4 in / $20 out per 1M tokens'}]
   }
 };
@@ -2782,18 +2845,18 @@ function castBowVote(id,e){
 let expandedModel=null;
 const MODEL_DETAIL={
   gpt:{
-    highlight:'GPT-6.2 Astra & Sol (Nov 17) — now in the Chat tab for paid plans',
-    liveStats:[{val:'1.2B',label:'Weekly Users'},{val:'50M+',label:'Paying Subscribers'},{val:'GPT-6.2',label:'Flagship'}],
+    highlight:'GPT-6.3 Astra (Dec 11) and Skydive Mac control (Dec 14)',
+    liveStats:[{val:'1.2B',label:'Weekly Users'},{val:'50M+',label:'Paying Subscribers'},{val:'GPT-6.3',label:'Flagship'}],
     products:[
       {icon:'🤖',name:'ChatGPT',stat:'<b>1.2B</b> people every week'},
       {icon:'🧰',name:'ChatGPT Work',stat:'Runs <b>whole workflows</b> & scheduled tasks'},
+      {icon:'🪂',name:'Skydive',stat:'Runs your <b>Mac apps by voice</b> (Dec 14)'},
       {icon:'🟢',name:'Dots',stat:'Always-on agents with <b>their own computer</b>'},
-      {icon:'🎨',name:'GPT Image 2.6',stat:'New image models (<b>Nov 4</b>)'},
     ],
-    useCaseTitle:'What can you actually do with GPT-6.2?',
-    useCases:['Hand ChatGPT Work a whole job — research, draft, build the deck — in one request','Let Dots agents handle ongoing tasks on their own computer','Talk naturally with Voice — 250M people use it every week','Create and edit images with GPT Image 2.6','Use GPT-6 Pro on the Pro plans for the hardest reasoning problems'],
-    pricingTiers:[{price:'Free',label:'ChatGPT Free / Go',desc:'GPT-6 Luna'},{price:'$20/mo',label:'ChatGPT Plus',desc:'GPT-6.2 Sol, Work and Codex'},{price:'$200/mo',label:'ChatGPT Pro',desc:'GPT-6 Pro (Astra)'},{price:'$500/mo',label:'Pro 500',desc:'Highest included usage'}],
-    context:'~1M tokens',apiAccess:'Yes (GPT-6.2 Astra $8/$40 · Sol $2/$10)',docsUrl:'https://platform.openai.com/docs',
+    useCaseTitle:'What can you actually do with GPT-6.3?',
+    useCases:['Ask Skydive to fix a slide or move a meeting — it clicks through your Mac apps live','Hand GPT-6.3 Astra a long job — it can keep working for up to 24 hours','Let Dots agents handle ongoing tasks on their own computer','Talk naturally with Voice — 250M people use it every week'],
+    pricingTiers:[{price:'Free',label:'ChatGPT Free / Go',desc:'GPT-6 Luna'},{price:'$20/mo',label:'ChatGPT Plus',desc:'GPT-6.3 Astra, Work and Codex'},{price:'$100/mo+',label:'ChatGPT Pro',desc:'More usage + Skydive on Mac'},{price:'$500/mo',label:'Pro 500',desc:'Highest included usage'}],
+    context:'~1M tokens',apiAccess:'Yes (gpt-6.3-astra $8/$40 · Sol $2/$10)',docsUrl:'https://platform.openai.com/docs',
     benchmarks:[{name:'Agentic tasks',v:94,rank:'#2'},{name:'Coding',v:92,rank:'#2'},{name:'Voice',v:97,rank:'#1'},{name:'Electrical eng. (EEBench)',v:90,rank:'#1'},{name:'Intelligence Index',v:88,rank:'#2'}],
     codeDesc:'Quick start with GPT-6 Sol via the OpenAI Python SDK (check the docs for the exact GPT-6.2 model IDs):',
     codeSnippet:`from openai import OpenAI
@@ -2805,13 +2868,13 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)`,
   },
   claude:{
-    highlight:'Claude Fable 5.2 leads the field — and Anthropic is now public (Nasdaq: ANT)',
+    highlight:'Claude Duet is out of preview (Dec 10) — Fable 5.2 still leads the field',
     liveStats:[{val:'5.2',label:'Fable version'},{val:'30%',label:'Faster than 5.1'},{val:'1M',label:'Token Context'}],
     products:[
       {icon:'🤖',name:'Claude Fable 5.2',stat:'Top model, <b>20% cheaper</b> than 5.1'},
       {icon:'🧠',name:'Claude Opus 5.5',stat:'Near-Fable quality at <b>$4/$20</b>'},
       {icon:'💻',name:'Claude Code',stat:'Builds & ships <b>full apps</b> autonomously'},
-      {icon:'📄',name:'Meetings, Sheets & Whiteboards',stat:'New <b>AI-native office tools</b>'},
+      {icon:'🤝',name:'Claude Duet',stat:'Out of preview, <b>no extra charge</b>'},
     ],
     useCaseTitle:'Where Claude shines vs other models:',
     useCases:['Long, multi-step coding jobs across whole repositories with Claude Code','Knowledge work — research, analysis, documents, spreadsheets and decks','Reading and reasoning over 1M-token document sets','Careful, honest answers with strong safety behaviour','Pick your speed: Haiku 5.5 → Sonnet 5.5 → Opus 5.5 → Fable 5.2'],
@@ -2829,16 +2892,16 @@ msg = client.messages.create(
 print(msg.content[0].text)`,
   },
   gemini:{
-    highlight:'Gemini 4 Neon (Nov 18) joins Carbon and Hydrogen — fast frontier agents',
+    highlight:'New Gemini agent does tasks for you — free for personal use (Dec 14)',
     liveStats:[{val:'750M+',label:'Monthly Users'},{val:'Gemini 4',label:'New generation'},{val:'#1',label:'Multimodal'}],
     products:[
       {icon:'🧠',name:'Gemini 4 Carbon',stat:'Google\'s <b>strongest</b> model yet'},
       {icon:'⚡',name:'Gemini 4 Hydrogen',stat:'Fast, on <b>free</b> API tiers too'},
       {icon:'🧭',name:'Gemini 4 Neon',stat:'Fast frontier model, <b>#2 on Vals Index</b>'},
-      {icon:'📧',name:'Gemini in Workspace',stat:'AI across Gmail, Docs & Meet'},
+      {icon:'🤖',name:'Gemini agent',stat:'Books, calls & <b>does tasks</b> for you'},
     ],
     useCaseTitle:'What Gemini 4 does best:',
-    useCases:['Understand images and video better than any rival model','Long-horizon engineering and security work with Gemini 4 Carbon','Run long agent workflows with Neon directing Hydrogen sub-agents','Get AI help directly in Gmail, Docs, Sheets, Slides and Meet','Use Carbon in AI Mode in Google Search (AI Ultra)'],
+    useCases:['Let the Gemini agent book appointments or call a business for you','Give your team "minis" — agents with their own permissions in Workspace','Long-horizon engineering and security work with Gemini 4 Carbon','Run long agent workflows with Neon directing Hydrogen sub-agents','Get AI help directly in Gmail, Docs, Sheets, Slides and Meet'],
     pricingTiers:[{price:'Free',label:'Gemini Free',desc:'Fast models with daily limits'},{price:'$20/mo',label:'Google AI Pro',desc:'Higher limits, Antigravity access'},{price:'$250/mo',label:'Google AI Ultra',desc:'Gemini 4 Carbon in the app first'},{price:'API',label:'Gemini API',desc:'Carbon, Neon, Hydrogen — see AI Studio'}],
     context:'1M tokens',apiAccess:'Yes (Gemini 4 Carbon / Hydrogen)',docsUrl:'https://ai.google.dev/docs',
     benchmarks:[{name:'Image & video understanding',v:97,rank:'#1'},{name:'Long-horizon engineering',v:91,rank:'#2'},{name:'Cyber defence',v:90,rank:'#2'},{name:'Speed (Hydrogen)',v:95,rank:'#1'},{name:'Intelligence Index',v:86,rank:'#3'}],
@@ -2852,7 +2915,7 @@ response = client.models.generate_content(
 print(response.text)`,
   },
   grok:{
-    highlight:'Grok 4.7 today, Grok 4.8 (2.5T parameters) rolling out to Grok Bot users',
+    highlight:'Grok 4.7 is the newest public model — Grok 4.8 still in limited testing',
     liveStats:[{val:'2.1T',label:'Parameters'},{val:'500K',label:'Token Context'},{val:'$2/$6',label:'Per 1M tokens'}],
     products:[
       {icon:'🐦',name:'Grok on X',stat:'Live <b>X post</b> search mid-conversation'},
@@ -2878,17 +2941,17 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)`,
   },
   meta:{
-    highlight:'Muse gets smarter memory, real-time voice and the light Muse Ember model',
+    highlight:'Muse Ember 1.1 (Dec 8): smarter agents and coding at about half the cost per task',
     liveStats:[{val:'1B+',label:'Monthly Users'},{val:'Free',label:'In Meta apps'},{val:'1M',label:'Token Context'}],
     products:[
       {icon:'💬',name:'Meta AI',stat:'Free in <b>WhatsApp, Instagram & Facebook</b>'},
       {icon:'🌟',name:'Muse Wonder',stat:'Frontier model, <b>$4/$20</b> API'},
-      {icon:'🔥',name:'Muse Ember',stat:'Smallest, <b>cheapest</b> Muse model'},
+      {icon:'🔥',name:'Muse Ember 1.1',stat:'<b>$0.07 / $0.35</b> per 1M tokens'},
       {icon:'👓',name:'Ray-Ban Meta',stat:'Real-world <b>AI vision</b> wearable'},
     ],
     useCaseTitle:'Why a billion people use Meta AI:',
     useCases:['Chat with AI inside WhatsApp, Instagram, Facebook and Messenger — no new app','Active Memory remembers what matters to you across chats','Use Muse Code (with Wonder Full) for serious coding work','Run cheap agent sub-tasks with Muse Ember\'s 1M-token context','Ask about what you see through Ray-Ban Meta glasses'],
-    pricingTiers:[{price:'Free',label:'Meta AI',desc:'Wonder-trained models for everyone'},{price:'$50/mo',label:'Muse Code',desc:'Includes Muse Wonder Full'},{price:'$200/mo',label:'Muse Code Max',desc:'Maximum usage'},{price:'API',label:'Meta Model API',desc:'muse-wonder · muse-ember-1.0'}],
+    pricingTiers:[{price:'Free',label:'Meta AI',desc:'Wonder-trained models for everyone'},{price:'$50/mo',label:'Muse Code',desc:'Includes Muse Wonder Full'},{price:'$200/mo',label:'Muse Code Max',desc:'Maximum usage'},{price:'API',label:'Meta Model API',desc:'muse-wonder · muse-ember-1.1'}],
     context:'1M tokens',apiAccess:'Yes (Meta Model API)',docsUrl:'https://developer.meta.com',
     benchmarks:[{name:'Reach (users)',v:99,rank:'#1'},{name:'Agentic tasks',v:88,rank:'#3'},{name:'Memory',v:92,rank:'#1'},{name:'Value (Ember)',v:95,rank:'#1'},{name:'Intelligence Index',v:85,rank:'#3'}],
     codeDesc:'Muse via the Meta Model API (check developer.meta.com for the exact endpoint):',
@@ -2897,7 +2960,7 @@ import requests
 ENDPOINT = "<your Meta Model API endpoint>"
 r = requests.post(ENDPOINT,
   headers={"Authorization": "Bearer META_API_KEY"},
-  json={"model": "muse-ember-1.0",
+  json={"model": "muse-ember-1.1",
         "messages": [{"role":"user","content":"Explain quantum computing simply"}]}
 )
 print(r.json())`,
@@ -3376,11 +3439,11 @@ function castVote(idx,dir,e){
 
 /* ════ NEWS ════ */
 const MODEL_NEWS={
-  gpt:{biz:"Paid ChatGPT plans just got a smarter default. If your team has saved workflows on GPT-5.6 Sol, test them before Dec 23.",color:'#34d399',label:'ChatGPT',headline:'GPT-6.2 takes over ChatGPT\'s Chat tab for paid users',sub:'After launching GPT-6.2 Astra and Sol on Nov 17, OpenAI rolled a chat-tuned GPT-6.2 into the Chat tab for Plus, Pro, Business and Enterprise. GPT-5.6 Sol leaves on Dec 23.',date:'Nov 23, 2026',url:'https://openai.com/news/'},
-  claude:{biz:"The IPO doesn't change Claude plans or prices. Fable 5.2 is the one to try for long contracts and spreadsheets.",color:'#fbbf24',label:'Claude',headline:'Anthropic goes public in the biggest IPO on record',sub:'Priced at $83, shares opened at $111.50 on Nasdaq under the ticker ANT and closed the first day at $97.17.',date:'Nov 19, 2026',url:'https://www.anthropic.com/news'},
-  gemini:{biz:"If you already pay for Google Workspace, Gemini keeps improving at no extra cost \u2014 try it in Gmail and Docs before buying another AI.",color:'#60a5fa',label:'Gemini',headline:'Gemini 4 Neon — fast frontier intelligence for agents',sub:'Google\'s new model ranks #2 on the Vals Index and can orchestrate parallel Gemini 4 Hydrogen sub-agents. Rolling out in AI Studio and Gemini for business.',date:'Nov 18, 2026',url:'https://blog.google/technology/google-deepmind/'},
-  grok:{biz:"Nothing to act on yet \u2014 wait for the full release before moving any work to Grok 4.8.",color:'#c084fc',label:'Grok',headline:'Grok 4.8 starts soft rollout to Grok Bot users',sub:'Musk says the 2.5-trillion-parameter model needs a week or two of polish before general release, and admits it still trails Claude Opus 5.5.',date:'Nov 18, 2026',url:'https://x.ai/news'},
-  meta:{biz:"Meta AI is free inside WhatsApp and Instagram \u2014 handy for drafting quick customer replies on your phone.",color:'#2d8cf0',label:'Meta AI',headline:'Muse gets smarter memory, voice and a lighter model',sub:'Wonder-trained models are 2.4x less likely to forget key info, Muse adds real-time voice and avatars, and Muse Ember arrives for cheap agent work.',date:'Nov 9, 2026',url:'https://ai.meta.com/blog/'}
+  gpt:{biz:"If you pay for ChatGPT Plus or Business, you now get 3x more use of the top model at the same price. Skydive (Mac only, Pro & Business Premium) can click through your apps for you.",color:'#34d399',label:'ChatGPT',headline:'GPT-6.3 Astra arrives — and Skydive lets ChatGPT drive your Mac',sub:'OpenAI launched GPT-6.3 Astra on Dec 11 with 3x more usage for Plus, Pro and Business and a mode that keeps working for up to 24 hours. On Dec 14 it added Skydive, a voice-controlled way for ChatGPT to operate Mac apps in real time.',date:'Dec 14, 2026',url:'https://openai.com/index/meet-skydive/'},
+  claude:{biz:"Claude Duet is now included in Pro, Max, Ultra and Team plans at no extra charge \u2014 Team admins can switch it on from Dec 17.",color:'#fbbf24',label:'Claude',headline:'Claude Duet leaves research preview \u2014 no waitlist',sub:'Anthropic opened Claude Duet to Pro, Max, Ultra and Team plans in 150+ countries on Dec 10, added async tools for agents on Dec 9, and started a reseller program in Japan and Korea on Dec 14.',date:'Dec 10, 2026',url:'https://www.anthropic.com/news'},
+  gemini:{biz:"Google Workspace customers can try the business Gemini agent \u2014 it also connects to Microsoft 365, Salesforce and Slack, so test it on a real weekly task.",color:'#60a5fa',label:'Gemini',headline:'Google launches the Gemini agent for work and for everyone',sub:'A business version with team \u201cminis\u201d began rolling out Dec 9. On Dec 14 a free personal version arrived in the US, Canada, Australia and South Korea \u2014 it can book appointments and call a repair shop for you.',date:'Dec 14, 2026',url:'https://blog.google/'},
+  grok:{biz:"Still nothing to act on \u2014 Grok 4.7 is the newest model you can actually buy. Wait for the official 4.8 launch.",color:'#c084fc',label:'Grok',headline:'Grok 4.8 is still waiting for its public launch',sub:'Musk\u2019s \u201cweek or two\u201d from Nov 17 has passed. As of Dec 14 the developer docs still list Grok 4.7 as the newest model, and a rumored Dec 9 date came from a fan teaser, not xAI.',date:'Dec 14, 2026',url:'https://x.ai/news'},
+  meta:{biz:"If you build with AI, Muse Ember 1.1 is one of the cheapest capable models: about $0.07 in and $0.35 out per million tokens.",color:'#2d8cf0',label:'Meta AI',headline:'Muse Ember 1.1: smarter and about half the cost per task',sub:'Meta\u2019s smallest model got better at agents, coding and images on Dec 8. It was free until Dec 15 and now costs $0.07 / $0.35 per million tokens on the Meta Model API.',date:'Dec 8, 2026',url:'https://ai.meta.com/blog/'}
 };
 function renderNews(){
   document.getElementById('news-strip-compact').innerHTML=Object.entries(MODEL_NEWS).map(([k,n])=>`
@@ -3965,6 +4028,12 @@ const RELEASE_EVENTS=[
   {date:'2026-12-23',modelId:'gpt',   title:'GPT-5.6 Sol Leaves ChatGPT',      desc:'OpenAI deprecates GPT-5.6 Sol in Chat and GPT-5.6 Sol/Terra in Work.',features:['Chat tab','ChatGPT Work','Move to GPT-6.2','Plan ahead']},
   {date:'2026-11-30',modelId:'gemini',title:'Gemini 4 Carbon Intro Price Ends',desc:'Carbon API price moves from $2/$10 to $4/$20 per million tokens.',features:['Was $2 / $10','Now $4 / $20','Cached input discount','Plan your API budget']},
   {date:'2026-12-31',modelId:'grok',  title:'Grok 5 — Target (Unconfirmed)',   desc:'Elon Musk has said Grok 5 should ship before the end of 2026. xAI has not set a date.',features:['No official date','Grok 4.8 first','Trained on Colossus 2','Watch x.ai/news']},
+  {date:'2026-12-08',modelId:'meta',  title:'Muse Ember 1.1',                  desc:'Meta\'s smallest model gets better at agents, coding and images at about half the cost per task.',features:['Free until Dec 15','Then $0.07 / $0.35','Meta Model API & Muse Code','Also on Google Cloud, OpenRouter']},
+  {date:'2026-12-09',modelId:'gemini',title:'Gemini Agent for Business',       desc:'Google\'s work agent starts a phased rollout to organisations of all sizes, with team "minis".',features:['Web & mobile first','Works with M365, Salesforce, Slack','Human approval for sensitive steps','Desktop app later']},
+  {date:'2026-12-10',modelId:'claude',title:'Claude Duet Leaves Preview',      desc:'Claude Duet opens to Pro, Max, Ultra and Team plans in 150+ countries with no waitlist.',features:['No extra charge','No waitlist','Team orgs from Dec 17','Uses plan limits']},
+  {date:'2026-12-11',modelId:'gpt',   title:'GPT-6.3 Astra',                   desc:'OpenAI\'s new flagship replaces GPT-6.2 Astra in ChatGPT, Codex and the API.',features:['3x usage on Plus/Pro/Business','Audio & video input','Runs up to 24 hours','API: $8 / $40']},
+  {date:'2026-12-14',modelId:'gpt',   title:'Skydive for Mac',                 desc:'ChatGPT can now see your Mac screen and operate apps in real time from voice or text.',features:['10x+ faster computer use','Pro & Business Premium','macOS app only','Windows coming']},
+  {date:'2026-12-14',modelId:'gemini',title:'Gemini Agent (Personal)',         desc:'Free Gemini agent in the Gemini app works across Gmail, Calendar, Drive and the web.',features:['Free','US, Canada, Australia, Korea','Books & calls for you','New Gemini 4 Live model']},
 ];
 
 const MODEL_COLORS={gpt:'#34d399',claude:'#fbbf24',gemini:'#60a5fa',grok:'#c084fc',meta:'#2d8cf0'};
@@ -4949,8 +5018,9 @@ function fmtUSD(v){
   return v>0?'<$0.01':'$0';
 }
 
-// API list prices per 1M tokens (USD) — Dec 1, 2026
+// API list prices per 1M tokens (USD) — Dec 17, 2026
 const PG_PRICES=[
+  {name:'Muse Ember 1.1', mid:'meta',  inp:0.07,out:0.35},
   {name:'GPT-6 Luna',     mid:'gpt',   inp:0.10,out:0.50},
   {name:'Grok 4.7',       mid:'grok',  inp:2,   out:6},
   {name:'Gemini 4 Carbon',mid:'gemini',inp:4,   out:20},
@@ -4959,7 +5029,7 @@ const PG_PRICES=[
   {name:'Claude Opus 5.5',mid:'claude',inp:4,   out:20},
   {name:'Muse Wonder',    mid:'meta',  inp:4,   out:20},
   {name:'Claude Fable 5.2',mid:'claude',inp:8,  out:40},
-  {name:'GPT-6.2 Astra',  mid:'gpt',   inp:8,   out:40},
+  {name:'GPT-6.3 Astra',  mid:'gpt',   inp:8,   out:40},
 ];
 const TOK_PER_WORD=1.33;
 
@@ -5365,7 +5435,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 // List prices per month (USD). Team plans: monthly price, with the yearly-billing price where offered. Checked Dec 2026.
 const STACK_PLANS=[
   {id:'chatgpt_plus',co:'gpt',name:'ChatGPT Plus',price:20,kind:'chat'},
-  {id:'chatgpt_pro',co:'gpt',name:'ChatGPT Pro',price:200,kind:'top',down:20},
+  {id:'chatgpt_pro',co:'gpt',name:'ChatGPT Pro (from $100)',price:100,kind:'top',down:20},
   {id:'chatgpt_business',co:'gpt',name:'ChatGPT Business',price:25,yearly:20,seat:true},
   {id:'claude_pro',co:'claude',name:'Claude Pro',price:20,kind:'chat'},
   {id:'claude_max',co:'claude',name:'Claude Max',price:100,kind:'top',down:20},
@@ -5514,6 +5584,46 @@ setInterval(trkFlush,20000);
 setTimeout(trkFlush,6000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')trkFlush();});
 
+
+/* ════ v28: FLOATING VIDEO SPOTLIGHT ════
+   To feature a different video, change VIDEO_SPOT (YouTube id + text). */
+const VIDEO_SPOT={
+  key:'skydive-2026-12',
+  yt:'suIHOhNhgao',
+  title:'Meet Skydive — ChatGPT drives your Mac',
+  org:'OpenAI · Dec 14',
+  blurb:'Talk or type, and ChatGPT clicks through your Mac apps in real time.',
+  link:'https://openai.com/index/meet-skydive/?video=1255049710'
+};
+function vsState(){try{return JSON.parse(localStorage.getItem('ailoom_vs')||'{}')}catch(e){return {}}}
+function vsSave(o){try{localStorage.setItem('ailoom_vs',JSON.stringify(Object.assign(vsState(),o)))}catch(e){}}
+function initVideoSpot(){
+  const v=VIDEO_SPOT,el=document.getElementById('vs');if(!el)return;
+  document.getElementById('vs-title').textContent=v.title;
+  document.getElementById('vs-pill-t').textContent=v.title.split(' — ')[0];
+  document.getElementById('vs-blurb').textContent=v.blurb;
+  document.getElementById('vs-org').textContent=v.org;
+  document.getElementById('vs-link').href=v.link;
+  document.getElementById('vs-img').src='https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg';
+  vsPosterNode=document.getElementById('vs-poster');
+  const st=vsState();
+  // start minimized if the visitor minimized this video before, or on small phones
+  const min=st.key===v.key?!!st.min:window.innerWidth<600;
+  el.classList.toggle('min',min);
+  setTimeout(()=>{el.hidden=false;},1800);
+}
+function vsPlay(){
+  const v=VIDEO_SPOT,f=document.getElementById('vs-frame');
+  f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+v.title.replace(/"/g,'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  try{trk('video','play:'+v.key,'vs');}catch(e){}
+}
+function vsMin(m){
+  const el=document.getElementById('vs');el.classList.toggle('min',m);vsSave({key:VIDEO_SPOT.key,min:m});
+  if(m){const f=document.getElementById('vs-frame');if(f.querySelector('iframe')){f.innerHTML='';f.appendChild(vsPosterNode);}el.classList.remove('big');}
+}
+function vsBig(){document.getElementById('vs').classList.toggle('big');}
+let vsPosterNode=null;
+
 renderBOW();
 renderModels();
 renderFilters();
@@ -5529,7 +5639,7 @@ initFirebase();
 // v23: no welcome popup on load
 initPlayground();
 initFinder();renderFinder();
-renderStack();initAppsV26();trkSections();
+renderStack();initAppsV26();trkSections();initVideoSpot();
 setInterval(()=>{getVotesLeft();updateTotalVotes();},60000);
 </script>
 </body>
