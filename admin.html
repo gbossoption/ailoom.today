@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AILoom Admin — Users & Usage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c14;--card:#0e1524;--rim:rgba(255,255,255,.09);--txt:#eef2f8;--mid:#9aa6ba;--dim:#6b778b;--gold:#d4a853;--gold2:#f0c977;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 24px;background:rgba(8,12,20,.95);border-bottom:1px solid var(--rim);backdrop-filter:blur(8px)}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700}.logo em{color:var(--gold);font-style:italic}
+.tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(212,168,83,.4);border-radius:20px;padding:3px 9px}
+.seg{display:flex;border:1px solid var(--rim);border-radius:10px;overflow:hidden;margin-left:auto}
+.seg button{background:none;border:0;color:var(--mid);font:700 13px inherit;font-family:inherit;padding:8px 13px;cursor:pointer}
+.seg button.on{background:var(--gold);color:#1a1204}
+.btn{font-family:inherit;font-size:13px;font-weight:700;color:var(--txt);background:#141d30;border:1px solid var(--rim);border-radius:10px;padding:8px 13px;cursor:pointer}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;border:0}
+main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+.gate{max-width:420px;margin:12vh auto;text-align:center;padding:34px;border:1px solid var(--rim);border-radius:20px;background:var(--card)}
+.gate h1{font-family:'Playfair Display',serif;margin:0 0 8px}.gate p{color:var(--mid);line-height:1.6}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--rim);border-radius:16px;padding:14px 16px}
+.kpi span{display:block;font-size:12px;color:var(--mid);font-weight:700}
+.kpi b{display:block;font-size:30px;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.kpi em{font-style:normal;font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--rim);border-radius:18px;padding:18px 18px 14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px}.card .sub{font-size:12px;color:var(--dim);margin:0 0 14px}
+.full{grid-column:1/-1}
+.hb{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(0,2fr) 92px;align-items:center;gap:10px;padding:6px 4px;border-radius:8px;position:relative}
+.hb:hover{background:rgba(255,255,255,.04)}
+.hb .l{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .l small{display:block;font-size:11px;color:var(--dim);font-weight:500}
+.hb .tr{height:12px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.hb .f{height:100%;background:var(--gold);border-radius:0 4px 4px 0;min-width:2px}
+.hb .f.b2{background:#8b6a2e}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+.hb .v small{display:block;font-size:11px;color:var(--dim);font-weight:500}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mid);margin:-6px 0 10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#daily{width:100%;height:220px;display:block}
+.tip{position:fixed;pointer-events:none;z-index:20;background:#1b2438;border:1px solid var(--rim);border-radius:9px;padding:7px 10px;font-size:12px;color:var(--txt);display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:8px;border-bottom:1px solid var(--rim);cursor:pointer;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.03)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.av{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#26314a}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(212,168,83,.14);color:var(--gold2)}
+.pill.g{background:rgba(52,211,153,.12);color:var(--good)}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.tools input{flex:1;min-width:180px;font-family:inherit;font-size:13px;color:var(--txt);background:#0a101c;border:1px solid var(--rim);border-radius:10px;padding:9px 12px}
+.tl{margin:4px 0 8px 36px;padding:10px 12px;background:#0a101c;border-radius:10px;font-size:12px;color:var(--mid);max-height:260px;overflow:auto}
+.tl div{padding:2px 0}.tl b{color:var(--txt);font-weight:600}.tl .t{display:inline-block;width:52px;color:var(--dim);font-variant-numeric:tabular-nums}
+.empty{color:var(--dim);font-size:13px;padding:14px 4px}
+.msg{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;line-height:1.5}.msg small{color:var(--dim)}
+.status{font-size:12px;color:var(--dim)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}main{padding:14px}.hb{grid-template-columns:110px 1fr 70px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><em>AI</em>Loom</div><span class="tag">Admin</span>
+  <span class="status" id="status"></span>
+  <div class="seg" id="range" hidden>
+    <button data-d="1">Today</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button>
+  </div>
+  <button class="btn" id="refresh" hidden onclick="load()">↻ Refresh</button>
+  <button class="btn" id="out" hidden onclick="auth.signOut()">Sign out</button>
+</header>
+<main id="main">
+  <div class="gate" id="gate">
+    <h1>AILoom Admin</h1>
+    <p id="gate-msg">Sign in with the owner's Google account to see your users and what they use.</p>
+    <button class="btn gold" onclick="signIn()">Continue with Google</button>
+  </div>
+  <div id="dash" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card full"><h2>Visitors per day</h2><p class="sub">Unique visitors each day · hover a bar for details</p><svg id="daily"></svg></div>
+      <div class="card"><h2>Which features people use</h2><p class="sub">Share of visits that reached each part of the site, and that clicked something in it</p>
+        <div class="legend"><span><i style="background:var(--gold)"></i>Used (clicked)</span><span><i style="background:#8b6a2e"></i>Saw it</span></div><div id="features"></div></div>
+      <div class="card"><h2>Free apps opened</h2><p class="sub">Opens, different visitors, and average minutes per open</p><div id="apps"></div></div>
+      <div class="card"><h2>Most clicked buttons</h2><p class="sub">Every click on the site, grouped by button</p><div id="buttons"></div></div>
+      <div class="card"><h2>Where visitors come from</h2><p class="sub">Referring site or utm_source · then device type</p><div id="sources"></div><div id="devices" style="margin-top:14px"></div></div>
+      <div class="card full"><h2>Signed-in users <span class="pill" id="ucount"></span></h2><p class="sub">Everyone who signed in with Google · click a row to see what they did</p>
+        <div class="tools"><input id="usearch" placeholder="Search name or email…" oninput="renderUsers()"><button class="btn" onclick="exportUsers()">⬇ Export CSV</button></div>
+        <div style="overflow-x:auto"><table id="users"></table></div></div>
+      <div class="card full"><h2>Recent visits</h2><p class="sub">Latest 60 visits in this range · click to see each click in order</p><div style="overflow-x:auto"><table id="visits"></table></div></div>
+      <div class="card"><h2>Feedback & app requests</h2><p class="sub">Latest messages sent from the site</p><div id="msgs"></div></div>
+      <div class="card"><h2>Newsletter signups saved on the site</h2><p class="sub">Your full subscriber list lives in Buttondown</p><div id="news"></div></div>
+    </div>
+  </div>
+</main>
+<div class="tip" id="tip"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const ADMINS=['LzYGWCZxr4fjNgSKXf4XGZ5rkjH2'];
+firebase.initializeApp({apiKey:"AIzaSyAxmNk_KrgnZEykubo2l1WWcW5d2rh1voQ",authDomain:"ailoom-af7eb.firebaseapp.com",projectId:"ailoom-af7eb",storageBucket:"ailoom-af7eb.firebasestorage.app",messagingSenderId:"920197788828",appId:"1:920197788828:web:9787d9749770f6e7f3e959"});
+const auth=firebase.auth(),db=firebase.firestore();
+let DAYS=7,S=[],U=[],openRow=null,usort={k:'lastSeen',d:-1};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>n>=1000?(n/1000).toFixed(n>=1e4?0:1)+'k':String(n);
+const fmtDur=s=>s<60?s+'s':s<3600?Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';
+const fmtDate=ms=>ms?new Date(ms).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—';
+const ago=ms=>{if(!ms)return '—';const m=(Date.now()-ms)/6e4;return m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const SECTIONS={'sec-hero':'Home (top)','sec-biz':'Find my best AI','sec-crm':'Sales CRM','sec-stack':'My AI bill','sec-bow':'Best AI this week','sec-models':'Big 5 models','sec-news':'AI news','sec-brief':'Weekly briefing signup','sec-more':'More free tools','sec-playground':'Playground tools','sec-tools':'AI tools directory','sec-support':'Support / donate','app-ov':'Inside a free app','nm-panel':'Menu','nav':'Top bar','footer':'Footer','modal':'Sign-in box'};
+const APPN={'sales-call-crm':'Sales Call CRM','inventory-manager':'Inventory Manager','invoice-tracker':'Invoice Tracker','budget-tracker':'Budget Tracker','project-board':'Project Board','subscription-tracker':'Subscription Tracker','habit-goal-tracker':'Habit & Goal Tracker','portfolio-tracker':'Portfolio Tracker'};
+const secName=s=>SECTIONS[s]||s||'Other';
+
+function signIn(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$('gate-msg').textContent='Sign-in failed: '+e.message);}
+auth.onAuthStateChanged(u=>{
+  const ok=u&&ADMINS.includes(u.uid);
+  $('gate').hidden=ok;$('dash').hidden=!ok;['range','refresh','out'].forEach(i=>$(i).hidden=!u);
+  if(u&&!ok){$('gate-msg').innerHTML='<b>'+esc(u.email)+'</b> is not an admin account. Sign out and use the owner account.';$('range').hidden=true;$('refresh').hidden=true;}
+  if(ok)load();
+});
+$('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;DAYS=+b.dataset.d;[...$('range').children].forEach(x=>x.classList.toggle('on',x===b));load();};
+
+async function load(){
+  $('status').textContent='Loading…';
+  const since=DAYS===1?new Date(new Date().setHours(0,0,0,0)).getTime():Date.now()-DAYS*864e5;
+  try{
+    const [ss,us]=await Promise.all([
+      db.collection('sessions').where('ts','>=',since).orderBy('ts','desc').limit(5000).get(),
+      db.collection('users').orderBy('lastSeen','desc').limit(3000).get()]);
+    S=ss.docs.map(d=>({id:d.id,...d.data()}));U=us.docs.map(d=>({id:d.id,...d.data()}));
+    $('status').textContent=`${S.length} visits loaded · ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`+(S.length>=5000?' · showing newest 5000':'');
+    render(since);loadInbox(since);
+  }catch(e){console.error(e);$('status').textContent='Could not load: '+e.message;}
+}
+function render(since){
+  const vids=new Set(S.map(s=>s.vid));
+  const durs=S.map(s=>Math.min(s.dur||0,4*3600)).filter(x=>x>0);
+  const avg=durs.length?Math.round(durs.reduce((a,b)=>a+b,0)/durs.length):0;
+  const visitsPerVid={};S.forEach(s=>visitsPerVid[s.vid]=(visitsPerVid[s.vid]||0)+1);
+  const retVids=[...vids].filter(v=>visitsPerVid[v]>1||S.some(s=>s.vid===v&&s.ret)).length;
+  const newUsers=U.filter(u=>u.firstSeen>=since).length;
+  const activeUsers=new Set(S.filter(s=>s.uid).map(s=>s.uid)).size;
+  const signups=S.reduce((n,s)=>n+(s.ev||[]).filter(e=>e.e==='signup').length,0);
+  const K=[['Visitors',fmtN(vids.size),'different people (by browser)'],['Visits',fmtN(S.length),(S.length/Math.max(vids.size,1)).toFixed(1)+' per visitor'],['Avg. time per visit',fmtDur(avg),'from first to last action'],['Came back',vids.size?Math.round(retVids/vids.size*100)+'%':'—',retVids+' returning visitors'],['Signed-in users',fmtN(U.length),`${newUsers} new · ${activeUsers} active in range`],['Newsletter signups',fmtN(signups),'from the website form']];
+  $('kpis').innerHTML=K.map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join('');
+  renderDaily(since);renderFeatures();renderApps();renderButtons();renderSources();renderUsers();renderVisits();
+}
+function renderDaily(since){
+  const svg=$('daily'),W=svg.clientWidth||900,H=220,P={l:34,r:8,t:10,b:26};
+  const days=[];for(let t=new Date(since).setHours(0,0,0,0);t<=Date.now();t+=864e5)days.push(new Date(t).toISOString().slice(0,10));
+  const by={};days.forEach(d=>by[d]={v:new Set(),n:0,u:new Set()});
+  S.forEach(s=>{const d=new Date(s.ts).toISOString().slice(0,10);if(by[d]){by[d].v.add(s.vid);by[d].n++;if(s.uid)by[d].u.add(s.uid);}});
+  const vals=days.map(d=>by[d].v.size),max=Math.max(4,...vals),nice=Math.ceil(max/4)*4;
+  const iw=W-P.l-P.r,ih=H-P.t-P.b,bw=Math.max(2,Math.min(40,iw/days.length-2));
+  let g='';for(let i=0;i<=4;i++){const y=P.t+ih-ih*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)"/><text x="${P.l-6}" y="${y+4}" fill="#6b778b" font-size="11" text-anchor="end">${nice*i/4}</text>`;}
+  const step=Math.ceil(days.length/12);
+  days.forEach((d,i)=>{const x=P.l+(i+.5)*iw/days.length,h=ih*vals[i]/nice,y=P.t+ih-h;
+    if(vals[i])g+=`<path d="M${x-bw/2},${P.t+ih} V${y+Math.min(4,h)} q0,-4 4,-4 h${bw-8} q4,0 4,4 V${P.t+ih} Z" fill="#d4a853"/>`;
+    g+=`<rect x="${x-iw/days.length/2}" y="${P.t}" width="${iw/days.length}" height="${ih}" fill="transparent" data-i="${i}"/>`;
+    if(i%step===0)g+=`<text x="${x}" y="${H-8}" fill="#6b778b" font-size="11" text-anchor="middle">${d.slice(5).replace('-','/')}</text>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+  svg.onmousemove=e=>{const r=e.target.closest('rect[data-i]');if(!r)return hideTip();const i=+r.dataset.i,b=by[days[i]];showTip(e,`<b>${new Date(days[i]+'T12:00').toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}</b><br>${b.v.size} visitors · ${b.n} visits<br>${b.u.size} signed in`);};
+  svg.onmouseleave=hideTip;
+}
+function showTip(e,h){const t=$('tip');t.innerHTML=h;t.style.display='block';t.style.left=Math.min(e.clientX+14,innerWidth-200)+'px';t.style.top=(e.clientY+14)+'px';}
+function hideTip(){$('tip').style.display='none';}
+function bars(el,rows,opt={}){
+  if(!rows.length){$(el).innerHTML='<div class="empty">No data yet in this range.</div>';return;}
+  const max=Math.max(...rows.map(r=>r.v),1);
+  $(el).innerHTML=rows.map(r=>`<div class="hb" title="${esc(r.tip||'')}"><div class="l">${esc(r.l)}${r.s?`<small>${esc(r.s)}</small>`:''}</div>
+    <div class="tr" style="${r.v2!=null?'position:relative':''}">${r.v2!=null?`<div class="f b2" style="position:absolute;inset:0 auto 0 0;width:${r.v2/(opt.max||max)*100}%"></div>`:''}<div class="f" style="position:relative;width:${r.v/(opt.max||max)*100}%"></div></div>
+    <div class="v">${r.vl??r.v}${r.vs?`<small>${esc(r.vs)}</small>`:''}</div></div>`).join('');
+}
+function renderFeatures(){
+  const tot=S.length||1,seen={},used={},clicks={};
+  S.forEach(s=>{const sv=new Set(),su=new Set();(s.ev||[]).forEach(e=>{if(e.e==='v')sv.add(e.k);if(e.e==='c'&&e.s){su.add(e.s);clicks[e.s]=(clicks[e.s]||0)+1;}if(e.e==='app'){su.add('app-ov');sv.add('app-ov');}});
+    su.forEach(x=>sv.add(x));sv.forEach(x=>seen[x]=(seen[x]||0)+1);su.forEach(x=>used[x]=(used[x]||0)+1);});
+  const keys=Object.keys(seen).filter(k=>SECTIONS[k]&&!['nav','footer','modal','nm-panel'].includes(k));
+  const rows=keys.map(k=>({l:secName(k),v:Math.round((used[k]||0)/tot*100),v2:Math.round(seen[k]/tot*100),vl:Math.round((used[k]||0)/tot*100)+'%',vs:'saw '+Math.round(seen[k]/tot*100)+'%',tip:`${used[k]||0} visits clicked here, ${clicks[k]||0} clicks total`})).sort((a,b)=>b.v-a.v||b.v2-a.v2);
+  bars('features',rows,{max:100});
+}
+function renderApps(){
+  const a={};S.forEach(s=>(s.ev||[]).forEach(e=>{if(e.e==='app'){const x=a[e.k]||(a[e.k]={o:0,v:new Set(),t:[]});x.o++;x.v.add(s.vid);}if(e.e==='appclose'&&a[e.k]){const sec=+e.s||0;if(sec>0)a[e.k].t.push(Math.min(sec,7200));}}));
+  bars('apps',Object.entries(a).map(([k,x])=>({l:APPN[k]||k,v:x.o,vl:x.o+' opens',vs:`${x.v.size} people · ${x.t.length?(x.t.reduce((p,c)=>p+c,0)/x.t.length/60).toFixed(1)+' min':'—'}`})).sort((p,q)=>q.v-p.v));
+}
+function renderButtons(){
+  const b={};S.forEach(s=>(s.ev||[]).forEach(e=>{if(e.e!=='c')return;const k=e.k+'|'+e.s;const x=b[k]||(b[k]={n:0,v:new Set()});x.n++;x.v.add(s.vid);}));
+  bars('buttons',Object.entries(b).map(([k,x])=>{const [l,s]=k.split('|');return{l,s:secName(s),v:x.n,vs:x.v.size+' people'};}).sort((p,q)=>q.v-p.v).slice(0,20));
+}
+function renderSources(){
+  const r={},d={Phone:0,Computer:0};S.forEach(s=>{r[s.ref||'direct']=(r[s.ref||'direct']||0)+1;d[s.dev&&s.dev.m?'Phone':'Computer']++;});
+  bars('sources',Object.entries(r).map(([k,v])=>({l:k==='direct'?'Direct / typed URL':k,v,vs:Math.round(v/(S.length||1)*100)+'%'})).sort((p,q)=>q.v-p.v).slice(0,8));
+  bars('devices',Object.entries(d).filter(x=>x[1]).map(([k,v])=>({l:k,v,vs:Math.round(v/(S.length||1)*100)+'%'})));
+}
+function userStats(uid){
+  const ss=S.filter(s=>s.uid===uid),sec={};
+  ss.forEach(s=>(s.ev||[]).forEach(e=>{const k=e.e==='app'?(APPN[e.k]||e.k):e.e==='c'?secName(e.s):null;if(k)sec[k]=(sec[k]||0)+1;}));
+  const fav=Object.entries(sec).sort((a,b)=>b[1]-a[1])[0];
+  return{visits:ss.length,time:ss.reduce((n,s)=>n+Math.min(s.dur||0,14400),0),fav:fav?fav[0]:'—',ss};
+}
+function renderUsers(){
+  const q=($('usearch').value||'').toLowerCase();
+  let rows=U.map(u=>({...u,...userStats(u.id)})).filter(u=>!q||(u.name+' '+u.email).toLowerCase().includes(q));
+  rows.sort((a,b)=>{const x=a[usort.k]??'',y=b[usort.k]??'';return (x>y?1:x<y?-1:0)*usort.d;});
+  $('ucount').textContent=U.length;
+  const H=[['name','User'],['email','Email'],['firstSeen','Joined'],['lastSeen','Last seen'],['logins','Logins'],['visits','Visits (range)'],['time','Time (range)'],['fav','Uses most']];
+  $('users').innerHTML=`<thead><tr>${H.map(h=>`<th onclick="sortU('${h[0]}')">${h[1]}${usort.k===h[0]?(usort.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(u=>`
+   <tr class="click" onclick="toggleUser('${u.id}',this)"><td>${u.photo?`<img class="av" src="${esc(u.photo)}" referrerpolicy="no-referrer" alt="">`:'<span class="av" style="display:inline-block"></span>'}<b>${esc(u.name||'—')}</b></td>
+   <td>${esc(u.email)}</td><td>${fmtDate(u.firstSeen)}</td><td>${ago(u.lastSeen)}</td><td class="num">${u.logins||1}</td><td class="num">${u.visits}</td><td class="num">${u.time?fmtDur(u.time):'—'}</td><td>${u.fav!=='—'?`<span class="pill">${esc(u.fav)}</span>`:'—'}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">No signed-in users yet.</td></tr>'}</tbody>`;
+}
+function sortU(k){usort=usort.k===k?{k,d:-usort.d}:{k,d:k==='name'||k==='email'?1:-1};renderUsers();}
+function timeline(evs){return (evs||[]).slice().sort((a,b)=>a.t-b.t).map(e=>{const w=e.e==='v'?`Saw <b>${esc(secName(e.k))}</b>`:e.e==='c'?`Clicked <b>${esc(e.k)}</b> <span style="color:var(--dim)">in ${esc(secName(e.s))}</span>`:e.e==='app'?`Opened app <b>${esc(APPN[e.k]||e.k)}</b>`:e.e==='appclose'?`Closed <b>${esc(APPN[e.k]||e.k)}</b> after ${fmtDur(+e.s||0)}`:e.e==='login'?'<b>Signed in</b>':e.e==='signup'?'<b>Joined the newsletter</b>':esc(e.e+' '+e.k);return `<div><span class="t">${fmtDur(e.t)}</span>${w}</div>`;}).join('')||'No actions recorded.';}
+function toggleUser(uid,tr){
+  if(openRow){openRow.remove();if(openRow.dataset.k===uid){openRow=null;return;}}
+  const st=userStats(uid),row=document.createElement('tr');row.dataset.k=uid;
+  row.innerHTML=`<td colspan="8">${st.ss.length?st.ss.slice(0,10).map(s=>`<div style="margin:8px 0 2px 36px;font-size:12px;font-weight:700">${fmtDate(s.ts)} · ${fmtDur(s.dur||0)} · from ${esc(s.ref||'direct')} · ${s.dev&&s.dev.m?'phone':'computer'}</div><div class="tl">${timeline(s.ev)}</div>`).join(''):'<div class="empty" style="margin-left:36px">No visits in this date range.</div>'}</td>`;
+  tr.after(row);openRow=row;
+}
+function renderVisits(){
+  const rows=S.slice(0,60);
+  $('visits').innerHTML=`<thead><tr><th>When</th><th>Who</th><th>From</th><th>Device</th><th>Started on</th><th>Time</th><th>Actions</th></tr></thead><tbody>${rows.length?rows.map((s,i)=>`
+   <tr class="click" onclick="toggleVisit(${i},this)"><td>${fmtDate(s.ts)}</td><td>${s.email?`<span class="pill g">${esc(s.name||s.email)}</span>`:`<span style="color:var(--dim)">Visitor ${esc(s.vid.slice(0,5))}${s.ret?' · returning':''}</span>`}</td>
+   <td>${esc(s.ref||'direct')}</td><td>${s.dev?(s.dev.m?'Phone':'Computer')+' · '+esc((s.dev.tz||'').split('/').pop().replace(/_/g,' ')):'—'}</td><td>${esc(s.land||'/')}</td><td class="num">${fmtDur(s.dur||0)}</td><td class="num">${(s.ev||[]).filter(e=>e.e!=='v').length}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No visits in this range yet.</td></tr>'}</tbody>`;
+}
+function toggleVisit(i,tr){
+  if(openRow){openRow.remove();if(openRow.dataset.k==='v'+i){openRow=null;return;}}
+  const row=document.createElement('tr');row.dataset.k='v'+i;row.innerHTML=`<td colspan="7"><div class="tl">${timeline(S[i].ev)}</div></td>`;tr.after(row);openRow=row;
+}
+async function loadInbox(since){
+  const get=async c=>{try{return (await db.collection(c).limit(300).get()).docs.map(d=>d.data());}catch(e){return null;}};
+  const ts=x=>x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():(x.ts||0);
+  const [fb,ar,nl]=await Promise.all([get('feedback'),get('app_requests'),get('newsletter_signups')]);
+  const m=[...(fb||[]).map(x=>({...x,k:'Feedback'})),...(ar||[]).map(x=>({...x,k:'App request'}))].sort((a,b)=>ts(b)-ts(a)).slice(0,15);
+  $('msgs').innerHTML=(fb===null&&ar===null)?'<div class="empty">Publish the new Firestore rules to see messages.</div>':m.length?m.map(x=>`<div class="msg"><span class="pill">${x.k}</span> <small>${fmtDate(ts(x))}${x.email?' · '+esc(x.email):''}</small><br>${esc(x.text||x.message||x.idea||x.desc||x.description||x.feedback||JSON.stringify(x).slice(0,200))}</div>`).join(''):'<div class="empty">No messages yet.</div>';
+  const n=(nl||[]).sort((a,b)=>ts(b)-ts(a));
+  $('news').innerHTML=nl===null?'<div class="empty">Publish the new Firestore rules to see signups.</div>':n.length?`<div class="msg"><b>${n.length}</b> total · ${n.filter(x=>ts(x)>=since).length} in this range</div>`+n.slice(0,12).map(x=>`<div class="msg">${esc(x.email)} <small>· ${fmtDate(ts(x))}</small></div>`).join(''):'<div class="empty">No signups saved yet.</div>';
+}
+function exportUsers(){
+  const rows=[['name','email','provider','joined','last_seen','logins','visits_in_range','uses_most']].concat(U.map(u=>{const s=userStats(u.id);return [u.name,u.email,u.provider,u.firstSeen?new Date(u.firstSeen).toISOString():'',u.lastSeen?new Date(u.lastSeen).toISOString():'',u.logins||1,s.visits,s.fav];}));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ailoom-users-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+addEventListener('resize',()=>{if(S.length&&!$('dash').hidden)renderDaily(DAYS===1?new Date(new Date().setHours(0,0,0,0)).getTime():Date.now()-DAYS*864e5);});
+</script>
+</body>
+</html>
